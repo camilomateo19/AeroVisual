@@ -105,3 +105,19 @@ La columna «En teléfono» refleja lo registrado al entregar la 1.0.0. Las prue
 - Validar con usuarios si la 1.1.0 es más clara, preguntando el motivo de cada nota.
 - Aplicar SUS, si el curso lo exige.
 - Otro equipo usa el Skill mobile-app-builder v2.0 sin ayuda y registra sus observaciones.
+
+## Validación en dispositivo físico – v1.1.0
+
+**Fecha:** 15 de diciembre de 2026.
+
+- Dispositivo: iPhone.
+- Entorno: Expo Go.
+- SDK: 58.
+- Versión de AeroVisual: 1.1.0.
+- Resultado: funcionamiento confirmado por el desarrollador.
+- Estado en Expo Snack: 0 errores y 5 advertencias pendientes de revisión.
+- Pruebas automatizadas: 59 aprobadas según el reporte de Claude.
+
+La nueva versión incorpora mejoras de navegación, explicación de recomendaciones y claridad del formulario, a partir de los resultados de la validación con 17 participantes.
+
+Queda pendiente verificar individualmente las pruebas de regresión, comprobar la nueva versión en Android y medir el impacto de las mejoras con usuarios externos.
