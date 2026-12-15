@@ -16,4 +16,4 @@ AeroVisual es una app de demostración para un proyecto universitario.
 
 **Expo.** Si abres la demostración con Expo Snack o Expo Go, esas herramientas tienen sus propias políticas: <https://expo.dev/privacy>.
 
-**Contacto.** Pendiente: agregar el medio de contacto del equipo antes de publicar este documento.
+**Contacto.** Si tienes preguntas sobre la privacidad de AeroVisual, puedes contactar al desarrollador mediante su perfil de GitHub: https://github.com/camilomateo19.
