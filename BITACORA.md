@@ -19,3 +19,14 @@ Errores reales encontrados durante el desarrollo, el 15 de diciembre de 2026.
 ## Uso de IA
 
 El plan, el código, las pruebas y la documentación se generaron con Claude mediante el Skill mobile-app-builder, con decisiones aprobadas por el autor del proyecto.
+
+## Incidencia adicional: incompatibilidad con Expo SDK
+
+Fecha: 15 de diciembre de 2026.
+
+- Problema: AeroVisual no abría directamente desde Expo Go.
+- Detección: Expo Go mostraba un error de SDK incompatible.
+- Causa: el proyecto utilizaba SDK 56 y Expo Go requería SDK 58.
+- Corrección: actualización del proyecto en Expo Snack a SDK 58.
+- Resultado: acceso directo desde Expo Go confirmado en iPhone.
+- Pendiente: repetir las pruebas funcionales con SDK 58 y validar con usuarios externos.
