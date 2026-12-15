@@ -22,3 +22,13 @@ Consulta references/pruebas-publicacion.md. Ejecuta al menos cinco pruebas autom
 
 ## 6. Publicación
 Confirma destino autorizado: Expo Snack/Go para demostración o tienda. Prepara README, política de privacidad coherente con datos reales y URL pública, ficha e imágenes de tienda si aplica. Para Google Play usa compilación firmada AAB mediante EAS Build y envío autorizado, revisa requisitos de cuenta y prueba cerrada. Nunca afirmes que Snack equivale a publicación en tienda. No pagues ni publiques sin autorización. Documenta pendientes y limitaciones. Entrega repositorio con skill/ y app/, etiquetas de avances, bitácora y CHANGELOG. Pide a otro equipo probar el Skill sin ayuda y registra sus observaciones reales.
+
+## 7. Control de calidad y mejoras v1.1
+
+- Verifica la versión real del SDK en Expo Snack antes de instalar dependencias.
+- Comprueba la persistencia, eliminación de registros y validación de formularios en un dispositivo físico.
+- Registra las pruebas manuales indicando fecha, dispositivo, resultado y evidencia disponible.
+- Revisa que las capturas no contengan datos personales antes de publicarlas.
+- Verifica los enlaces públicos desde una ventana de incógnito.
+- Recopila feedback de usuarios y clasifica los hallazgos por severidad antes de implementar mejoras.
+- Conserva la trazabilidad de los cambios mediante commits y etiquetas en GitHub.
