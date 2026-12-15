@@ -3,11 +3,11 @@ name: mobile-app-builder
 description: Guía el descubrimiento, diseño, construcción, pruebas, validación con usuarios y publicación de aplicaciones móviles de negocios con React Native y Expo. Actívalo cuando se solicite crear o mejorar una app móvil, o analizar feedback de usuarios para una nueva versión; no para consultas generales ni landing pages.
 ---
 # Desarrollo de aplicaciones móviles
-Versión 2.0. Adaptación del flujo landing-negocio v2 del proyecto AeroVisual. Trabaja en español y no inventes evidencias, datos de negocio, errores de usuarios ni resultados de pruebas.
+Versión 2.1. Adaptación del flujo landing-negocio v2 del proyecto AeroVisual. Trabaja en español y no inventes evidencias, datos de negocio, errores de usuarios ni resultados de pruebas.
 
-## 0. Elige el recorrido
+## Antes de empezar: elige el recorrido
 - **App nueva:** sigue las etapas 1 a 6.
-- **Nueva versión de una app existente:** empieza por la etapa 7 y vuelve a las etapas 4 y 5 solo para los cambios acordados.
+- **Nueva versión de una app existente:** empieza por «Validación con usuarios y nueva versión», en la etapa 6, y vuelve a las etapas 4 y 5 solo para los cambios acordados.
 
 ## 1. Descubrimiento
 Pregunta solo lo que falte: negocio real, problema, público, propuesta de valor, ingresos, métrica de éxito, presupuesto y destino de distribución. Confirma restricciones de privacidad y datos disponibles. No solicites datos personales reales para pruebas.
@@ -43,12 +43,13 @@ Clasifica cada resultado según quién lo obtuvo:
 No declares pruebas de dispositivo que no ejecutaste. Un resultado obtenido con una versión o un SDK no se traslada a otro.
 
 ## 6. Publicación
+### Distribución
 Confirma destino autorizado: Expo Snack/Go para demostración o tienda. Prepara README, política de privacidad coherente con datos reales y URL pública, ficha e imágenes de tienda si aplica. Para Google Play usa compilación firmada AAB mediante EAS Build y envío autorizado, revisa requisitos de cuenta y prueba cerrada. Nunca afirmes que Snack equivale a publicación en tienda. No pagues ni publiques sin autorización. Documenta pendientes y limitaciones. Entrega repositorio con skill/ y app/, etiquetas de avances, bitácora y CHANGELOG. Pide a otro equipo probar el Skill sin ayuda y registra sus observaciones reales.
 
 Antes de compartir, verifica los enlaces públicos en una ventana de incógnito y revisa que las capturas no contengan datos personales.
 
-## 7. Validación con usuarios y nueva versión
-Consulta references/validacion-usuarios.md y registra los resultados con assets/hallazgos.md.
+### Validación con usuarios y nueva versión
+Después de publicar o compartir la app, usa la evidencia real para preparar la versión siguiente. Consulta references/validacion-usuarios.md y registra los resultados con assets/hallazgos.md.
 
 1. **Lee la evidencia completa** y recalcula totales y promedios antes de citarlos.
 2. **Revisa el código y el repositorio actuales.** El usuario pudo cambiarlos desde la última entrega. Parte de esa versión, no de una copia anterior.

@@ -42,3 +42,17 @@ Validación con usuarios externos y prueba de portabilidad.
 
 ### Pendiente
 - Prueba de portabilidad: otro equipo debe usar esta versión sin ayuda.
+
+## v2.1 — 15 de diciembre de 2026
+
+### Cambiado
+- El Skill vuelve a tener las seis etapas originales, como exige la rúbrica del curso.
+- La etapa 7 de la v2.0 pasa a ser el apartado «Validación con usuarios y nueva versión» de la etapa 6. Conserva sus nueve pasos.
+- La etapa 6 se divide en dos apartados: distribución, y validación con usuarios y nueva versión.
+- La guía para elegir entre app nueva y actualización ya no lleva número, para que no parezca otra etapa.
+
+### Sin cambios
+- Etapas 1 a 5, referencias, plantillas y aprendizajes de la validación.
+
+### Pendiente
+- Prueba de portabilidad: otro equipo debe usar esta versión sin ayuda.
