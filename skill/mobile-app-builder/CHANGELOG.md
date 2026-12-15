@@ -56,3 +56,30 @@ Validación con usuarios externos y prueba de portabilidad.
 
 ### Pendiente
 - Prueba de portabilidad: otro equipo debe usar esta versión sin ayuda.
+
+## v2.2 — 15 de diciembre de 2026
+
+Origen: prueba de portabilidad de la v2.1. Otro estudiante usó el Skill para crear una app de una barbería. Detalle en `avance-3/Portabilidad.md` del repositorio de AeroVisual.
+
+### Cambios surgidos de la prueba de portabilidad
+
+| Lo que informó el estudiante | Cambio en la v2.2 |
+| --- | --- |
+| Snack mostró que faltaba AsyncStorage; pidió automatizar las dependencias | Nuevo `scripts/verificar-dependencias.js` y enlace que abre Snack con las dependencias cargadas |
+| Pidió verificar la compatibilidad entre SDK y Expo Go | Control de entrega de cuatro pasos en la etapa 4; el script detecta un SDK distinto |
+| Los precios salieron en COP; pidió configurar moneda y región | Pregunta obligatoria en la etapa 1 y constante `REGION` en la etapa 4 |
+| Pidió simplificar la guía de pruebas móviles | Nueva `references/pruebas-dispositivo.md`, con seis pasos y cinco pruebas |
+| Pidió separar pruebas automatizadas y manuales | Dos tipos definidos en la etapa 5 y plantilla `assets/registro-pruebas.md` con dos tablas |
+
+### Otros cambios, no pedidos por el estudiante
+- La lista de verificación pide anotar, en cada prueba de portabilidad, la versión del Skill, la ayuda recibida y el tiempo medido.
+
+### Sin cambios
+- Las seis etapas y el apartado de validación con usuarios de la etapa 6.
+
+### Comprobado
+- El script se ejecutó con cinco casos: proyecto correcto, SDK distinto, dependencias faltantes, sin dependencias externas y sin indicar el SDK. Los cinco dieron el resultado esperado.
+
+### Pendiente
+- La v2.2 no ha sido evaluada por otro estudiante.
+- El enlace sigue el formato documentado por Expo, pero no se ha abierto en Snack.
