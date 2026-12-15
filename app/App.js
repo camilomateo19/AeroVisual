@@ -12,6 +12,9 @@
  *   6. Componentes reutilizables
  *   7. Pantallas
  *   8. Navegación y estado central
+ *
+ * Versión 1.1.0: mejoras de claridad en la navegación, el asistente y el
+ * formulario. Las reglas, las validaciones y los datos guardados no cambian.
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -33,6 +36,8 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+
+export const VERSION = '1.1.0';
 
 /* ------------------------------------------------------------------ */
 /* 1. Tema visual                                                      */
@@ -129,6 +134,7 @@ export const PREGUNTAS = [
     id: 'perfil',
     etiqueta: 'Perfil',
     titulo: '¿Quién necesita el servicio?',
+    ayuda: 'Ajusta un poco el resultado según tu caso.',
     opciones: [
       {
         id: 'inmobiliaria',
@@ -151,6 +157,7 @@ export const PREGUNTAS = [
     id: 'objetivo',
     etiqueta: 'Objetivo',
     titulo: '¿Qué quieres lograr?',
+    ayuda: 'Es la respuesta que más influye en la recomendación.',
     opciones: [
       {
         id: 'vender',
@@ -188,6 +195,7 @@ export const PREGUNTAS = [
     id: 'formato',
     etiqueta: 'Formato',
     titulo: '¿Qué formato prefieres?',
+    ayuda: 'Acerca el resultado a fotos o a video. Si no lo sabes, no afecta.',
     opciones: [
       { id: 'fotos', texto: 'Fotos', puntos: { 'fotografia-aerea': 25 } },
       {
@@ -207,6 +215,7 @@ export const PREGUNTAS = [
     id: 'frecuencia',
     etiqueta: 'Frecuencia',
     titulo: '¿Con qué frecuencia lo necesitas?',
+    ayuda: 'Si es periódica, favorece el seguimiento de proyectos y las inspecciones.',
     opciones: [
       { id: 'una-vez', texto: 'Una sola vez', puntos: {} },
       {
@@ -256,6 +265,34 @@ export function recomendar(respuestas) {
   return {
     principal,
     alternativa: segundo.puntaje >= PUNTAJE_MINIMO_ALTERNATIVA ? segundo : null,
+  };
+}
+
+const enMinuscula = (texto) => texto.charAt(0).toLowerCase() + texto.slice(1);
+
+/**
+ * Explica el resultado en palabras. Solo describe lo que calcularon las reglas:
+ * no cambia el puntaje ni el orden.
+ */
+export function explicarResultado({ principal, alternativa }) {
+  const [decisivo] = principal.motivos;
+  const resumen = `Lo que más influyó fue tu ${enMinuscula(decisivo.etiqueta)}: ${enMinuscula(decisivo.texto)}.`;
+  if (!alternativa) {
+    return {
+      resumen,
+      comparacion: `No hay una alternativa porque ningún otro servicio llegó a ${PUNTAJE_MINIMO_ALTERNATIVA} puntos.`,
+    };
+  }
+  const diferencia = principal.puntaje - alternativa.puntaje;
+  const coincide = alternativa.motivos
+    .map((m) => `${enMinuscula(m.etiqueta)} (${enMinuscula(m.texto)})`)
+    .join(', ');
+  return {
+    resumen,
+    comparacion:
+      diferencia === 0
+        ? `Empató en puntos. Va segunda porque responde menos a tu objetivo. Coincide con: ${coincide}.`
+        : `Sumó ${diferencia} puntos menos. Coincide con: ${coincide}.`,
   };
 }
 
@@ -482,13 +519,18 @@ function MensajeError({ texto }) {
   );
 }
 
+/** Asterisco visible. El lector de pantalla ya recibe «obligatorio» en la etiqueta. */
+function MarcaObligatorio() {
+  return <Text style={s.obligatorio}> *</Text>;
+}
+
 function Campo({ etiqueta, opcional, error, ayuda, onLayout, multiline, contador, ...entrada }) {
   const [enfocado, setEnfocado] = useState(false);
   return (
     <View style={s.campo} onLayout={onLayout}>
       <Text style={s.etiqueta}>
         {etiqueta}
-        {opcional ? <Text style={s.opcional}> (opcional)</Text> : null}
+        {opcional ? <Text style={s.opcional}> (opcional)</Text> : <MarcaObligatorio />}
       </Text>
       <TextInput
         {...entrada}
@@ -638,10 +680,12 @@ function VistaAerea() {
 
 function PantallaInicio({ irA, total }) {
   const pasos = [
-    'Elige un servicio o deja que el asistente te sugiera uno.',
-    'Completa los datos de tu solicitud.',
-    'Guárdala y consúltala cuando la necesites.',
+    'Elige un servicio en Servicios, o responde las preguntas del Asistente.',
+    'Completa tus datos en Solicitud y guárdala en este teléfono.',
+    'Consulta o elimina lo guardado en Historial.',
   ];
+  const textoGuardadas =
+    total === 1 ? 'Tienes 1 solicitud guardada' : `Tienes ${total} solicitudes guardadas`;
   return (
     <ScrollView contentContainerStyle={s.contenido}>
       <View style={s.marca}>
@@ -658,7 +702,11 @@ function PantallaInicio({ irA, total }) {
         </Text>
       </View>
       <Boton titulo="Encontrar mi servicio" icono="compass-outline" onPress={() => irA('asistente')} />
+      <Text style={s.notaAcceso}>
+        ¿No sabes cuál elegir? El asistente te hace {PREGUNTAS.length} preguntas y te sugiere uno.
+      </Text>
       <Boton titulo="Ver los servicios" variante="secundario" onPress={() => irA('catalogo')} />
+      <Text style={s.notaAcceso}>¿Ya sabes lo que buscas? Compara los seis y solicita tu cotización.</Text>
 
       <Text style={[s.subtitulo, s.separado]} accessibilityRole="header">
         Cómo funciona
@@ -674,14 +722,14 @@ function PantallaInicio({ irA, total }) {
         <Pressable
           onPress={() => irA('historial')}
           accessibilityRole="button"
+          accessibilityLabel={`${textoGuardadas}. Abrir historial`}
           style={({ pressed }) => [s.accesoHistorial, pressed && s.presionado]}
         >
-          <Text style={[s.textoFuerte, s.flex]}>
-            {total === 1 ? 'Tienes 1 solicitud guardada' : `Tienes ${total} solicitudes guardadas`}
-          </Text>
+          <Text style={[s.textoFuerte, s.flex]}>{textoGuardadas}</Text>
           <Ionicons name="chevron-forward" size={20} color={C.azulOscuro} />
         </Pressable>
       ) : null}
+      <Text style={[s.ayuda, s.version]}>Versión {VERSION}</Text>
     </ScrollView>
   );
 }
@@ -690,7 +738,7 @@ function PantallaCatalogo({ solicitar }) {
   const [abierto, setAbierto] = useState(null);
   return (
     <ScrollView contentContainerStyle={s.contenido}>
-      <Encabezado titulo="Servicios" texto="Toca un servicio para ver cuándo te conviene." />
+      <Encabezado titulo="Servicios" texto="Toca un servicio para ver cuándo te conviene y solicitar su cotización." />
       {SERVICIOS.map((servicio) => {
         const activo = abierto === servicio.id;
         return (
@@ -758,16 +806,23 @@ function PantallaAsistente({ asistente, setAsistente, solicitar }) {
   return (
     <ScrollView key={pregunta.id} contentContainerStyle={s.contenido}>
       <Text style={s.textoMenor}>
-        Pregunta {indice + 1} de {PREGUNTAS.length}
+        Asistente: pregunta {indice + 1} de {PREGUNTAS.length}
       </Text>
       <View style={s.progreso} importantForAccessibility="no" aria-hidden>
         {PREGUNTAS.map((p, i) => (
           <View key={p.id} style={[s.progresoTramo, i <= indice && s.progresoActivo]} />
         ))}
       </View>
+      {indice === 0 ? (
+        <Text style={[s.parrafo, s.introAsistente]}>
+          Al terminar verás qué servicio te conviene y por qué. Puedes volver atrás y cambiar tus
+          respuestas.
+        </Text>
+      ) : null}
       <Text style={[s.titulo, s.tituloPregunta]} accessibilityRole="header">
         {pregunta.titulo}
       </Text>
+      <Text style={[s.parrafo, s.ayudaPregunta]}>{pregunta.ayuda}</Text>
       <View accessibilityRole="radiogroup" accessibilityLabel={pregunta.titulo} style={s.grupo}>
         {pregunta.opciones.map((opcion) => (
           <OpcionRadio
@@ -802,6 +857,7 @@ function PantallaAsistente({ asistente, setAsistente, solicitar }) {
 
 function ResultadoAsistente({ resultado, solicitar, repetir, corregir }) {
   const { principal, alternativa } = resultado;
+  const { resumen, comparacion } = explicarResultado(resultado);
   return (
     <ScrollView contentContainerStyle={s.contenido}>
       <Text style={s.textoMenor}>Te recomendamos</Text>
@@ -812,11 +868,13 @@ function ResultadoAsistente({ resultado, solicitar, repetir, corregir }) {
         </Text>
         <Text style={s.texto}>{principal.servicio.sirve}</Text>
 
-        <Text style={[s.textoFuerte, s.motivosTitulo]}>Por qué</Text>
+        <Text style={[s.textoFuerte, s.motivosTitulo]}>Por qué te lo sugerimos</Text>
+        <Text style={s.texto}>{resumen}</Text>
+        <Text style={[s.textoMenor, s.motivosTitulo]}>Puntos que sumó cada respuesta</Text>
         {principal.motivos.map((m) => (
           <View key={m.etiqueta} style={s.motivo}>
             <Text style={[s.texto, s.flex]}>
-              {m.etiqueta}: {m.texto.charAt(0).toLowerCase() + m.texto.slice(1)}
+              {m.etiqueta}: {enMinuscula(m.texto)}
             </Text>
             <Text style={s.motivoPuntos} accessibilityLabel={`suma ${m.puntos} puntos`}>
               +{m.puntos}
@@ -845,21 +903,25 @@ function ResultadoAsistente({ resultado, solicitar, repetir, corregir }) {
             </View>
           </View>
           <View style={s.tarjetaDetalle}>
+            <Text style={s.textoMenor}>{comparacion}</Text>
             <Boton
               titulo="Elegir la alternativa"
               variante="secundario"
               onPress={() => solicitar(alternativa.servicio.id, 'asistente')}
+              style={s.botonTarjeta}
             />
           </View>
         </View>
-      ) : null}
+      ) : (
+        <Text style={s.notaReglas}>{comparacion}</Text>
+      )}
 
       <Text style={s.notaReglas}>
-        Este resultado sale de reglas fijas que suman puntos según tus respuestas. No usa inteligencia
-        artificial generativa.
+        Es una orientación: puedes elegir otro servicio. Sale de reglas fijas que suman puntos según
+        tus respuestas. No usa inteligencia artificial generativa.
       </Text>
       <View style={s.filaBotones}>
-        <Boton titulo="Corregir" variante="texto" onPress={corregir} style={s.flex} />
+        <Boton titulo="Cambiar respuestas" variante="texto" onPress={corregir} style={s.flex} />
         <Boton titulo="Empezar de nuevo" variante="texto" onPress={repetir} style={s.flex} />
       </View>
     </ScrollView>
@@ -937,7 +999,7 @@ function PantallaSolicitud({
           </Text>
           <Text style={[s.parrafo, s.centrado]}>{elegido ? elegido.nombre : ''}</Text>
         </View>
-        <Aviso texto="Quedó guardada solo en este teléfono. AeroVisual no la ha recibido, así que no esperes una respuesta por esta solicitud." />
+        <Aviso texto="Quedó guardada solo en este teléfono y puedes verla en Historial. AeroVisual no la ha recibido, así que no esperes una respuesta por esta solicitud." />
         <Boton
           titulo="Ver historial"
           onPress={() => {
@@ -966,18 +1028,22 @@ function PantallaSolicitud({
     >
       <Encabezado
         titulo="Solicitud de cotización"
-        texto="Completa los datos. Solo el teléfono y la fecha son opcionales."
+        texto="Los campos con * son obligatorios. El teléfono y la fecha son opcionales."
       />
+      <Aviso texto="Al guardar, la solicitud queda solo en este teléfono y la encuentras en Historial. La app no la envía a AeroVisual." />
 
       <View style={s.campo} onLayout={ubicar('servicioId')}>
-        <Text style={s.etiqueta}>Servicio</Text>
+        <Text style={s.etiqueta}>
+          Servicio
+          <MarcaObligatorio />
+        </Text>
         <Pressable
           onPress={() => {
             Keyboard.dismiss();
             setEligiendo(true);
           }}
           accessibilityRole="button"
-          accessibilityLabel={`Servicio: ${servicio ? servicio.nombre : 'sin elegir'}. Toca para cambiarlo`}
+          accessibilityLabel={`Servicio: ${servicio ? servicio.nombre : 'sin elegir'}, obligatorio. Toca para cambiarlo`}
           style={({ pressed }) => [
             s.entrada,
             s.selector,
@@ -1026,6 +1092,7 @@ function PantallaSolicitud({
         maxLength={LIMITES.telefono}
         keyboardType="phone-pad"
         autoComplete="tel"
+        ayuda="De 7 a 15 dígitos."
       />
       <Campo
         etiqueta="Sector o ubicación"
@@ -1046,6 +1113,7 @@ function PantallaSolicitud({
         maxLength={10}
         placeholder="DD/MM/AAAA"
         keyboardType="number-pad"
+        ayuda="Escribe solo números; las barras se agregan solas."
       />
       <Campo
         etiqueta="Detalle"
@@ -1055,11 +1123,9 @@ function PantallaSolicitud({
         onLayout={ubicar('detalle')}
         maxLength={LIMITES.detalle}
         multiline
-        ayuda={servicio ? servicio.guia : 'Cuenta qué necesitas y para qué lo usarás.'}
+        ayuda={`${servicio ? servicio.guia : 'Cuenta qué necesitas y para qué lo usarás.'} Mínimo 10 caracteres.`}
         contador={`${borrador.detalle.length}/${LIMITES.detalle}`}
       />
-
-      <Aviso texto="Tus datos se guardan solo en este teléfono. La app no los envía a AeroVisual." />
 
       {cantidadErrores > 0 ? (
         <Aviso
@@ -1087,7 +1153,7 @@ function PantallaSolicitud({
       ) : null}
 
       <Boton
-        titulo={guardando ? 'Guardando…' : 'Guardar solicitud'}
+        titulo={guardando ? 'Guardando…' : 'Guardar en este teléfono'}
         deshabilitado={guardando || estadoCarga !== 'listo'}
         onPress={enviar}
       />
@@ -1152,7 +1218,7 @@ function PantallaHistorial({
   if (estadoCarga === 'error') {
     return (
       <ScrollView contentContainerStyle={s.contenido}>
-        <Encabezado titulo="Mis solicitudes" />
+        <Encabezado titulo="Historial de solicitudes" />
         <Aviso
           tipo="error"
           texto="No se pudieron leer las solicitudes guardadas. No se ha borrado nada."
@@ -1221,7 +1287,7 @@ function PantallaHistorial({
 
   return (
     <ScrollView contentContainerStyle={s.contenido}>
-      <Encabezado titulo="Mis solicitudes" />
+      <Encabezado titulo="Historial de solicitudes" />
       <Aviso texto="Están solo en este teléfono y no se han enviado. Si borras la app o sus datos, se pierden." />
       {solicitudes.map((solicitud) => {
         const servicio = buscarServicio(solicitud.servicioId);
@@ -1503,6 +1569,8 @@ const s = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   centrado: { textAlign: 'center' },
   separado: { marginTop: 20 },
+  notaAcceso: { fontSize: 14, lineHeight: 20, color: C.textoSuave, marginTop: -4, marginBottom: 6 },
+  version: { marginTop: 16 },
   grupo: { gap: 10 },
   presionado: { opacity: 0.7 },
   deshabilitado: { opacity: 0.45 },
@@ -1595,7 +1663,9 @@ const s = StyleSheet.create({
   progreso: { flexDirection: 'row', gap: 6 },
   progresoTramo: { flex: 1, height: 5, borderRadius: 3, backgroundColor: C.borde },
   progresoActivo: { backgroundColor: C.azul },
-  tituloPregunta: { marginTop: 12, marginBottom: 6 },
+  introAsistente: { marginTop: 4 },
+  tituloPregunta: { marginTop: 12 },
+  ayudaPregunta: { marginTop: -6, marginBottom: 6 },
   opcion: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1622,6 +1692,7 @@ const s = StyleSheet.create({
   campo: { gap: 6, marginBottom: 6 },
   etiqueta: { fontSize: 15, fontWeight: '600', color: C.texto },
   opcional: { fontWeight: '400', color: C.textoSuave },
+  obligatorio: { color: C.error },
   entrada: {
     minHeight: 50,
     borderWidth: 1,

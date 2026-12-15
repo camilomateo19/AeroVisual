@@ -18,3 +18,27 @@ Incorporar los aprendizajes obtenidos durante el desarrollo y las pruebas de Aer
 
 ### Pendientes
 Validación con usuarios externos y prueba de portabilidad.
+
+## v2.0 — 15 de diciembre de 2026
+
+### Agregado
+- Etapa 7: validación con usuarios y nueva versión.
+- Recorrido inicial para distinguir una app nueva de una actualización.
+- Referencia `references/validacion-usuarios.md` y plantilla `assets/hallazgos.md`.
+- Criterios de claridad para navegación, función inteligente y formularios en la etapa 3.
+- Pruebas de regresión, pantalla baja, lector de pantalla y explicaciones.
+
+### Cambiado
+- Las recomendaciones de la sección 7 de la v1.1 se integraron en las etapas 4, 5, 6 y 7.
+- Los resultados se clasifican en ejecutado, reportado o pendiente.
+- La severidad se reserva para problemas reportados u observados; la prioridad es una decisión del proyecto.
+- La descripción también activa el Skill al analizar feedback.
+
+### De dónde sale cada aprendizaje
+- **Del informe de validación (17 respuestas):** separar hallazgos de hipótesis, no confundir una nota de 4/5 con un error y declarar los límites de la muestra (16 iPhone y 1 Android).
+- **De revisar el cuestionario:** preguntar el motivo de cada nota, porque el informe no lo recoge. Es una propuesta, no un pedido de los participantes.
+- **Del desarrollo:** igualar el SDK de Snack y Expo Go, agregar las dependencias en Snack, etiquetar los íconos y probar pantallas bajas.
+- **De preparar la v1.1.0:** partir del repositorio actual y comprobar si lo pedido ya existe.
+
+### Pendiente
+- Prueba de portabilidad: otro equipo debe usar esta versión sin ayuda.

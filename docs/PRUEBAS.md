@@ -1,6 +1,61 @@
 # Pruebas
 
-Fecha: 15 de diciembre de 2026. Datos ficticios en todas las pruebas.
+Los resultados se clasifican en **ejecutado** (lo corrió Claude), **reportado** (lo informó una persona) y **pendiente**. Datos ficticios en todas las pruebas ejecutadas.
+
+# Versión 1.1.0
+
+Fecha: 15 de diciembre de 2026.
+
+## Ejecutadas
+
+| Prueba | Entorno | Resultado |
+| --- | --- | --- |
+| 59 pruebas automatizadas | SDK 58, entorno simulado | 59 aprobadas |
+| Compilación para Android, iOS y web | SDK 58, 56 y 54 | Las nueve compilan |
+| Recorrido completo a 390 × 844 | Chrome, SDK 58, 56 y 54 | Aprobado |
+| Recorrido completo a 320 × 600 | Chrome, SDK 58 | Aprobado |
+
+Las 59 son las 52 de la versión 1.0.0 y 7 nuevas. En las anteriores solo se actualizaron dos textos que cambiaron en la pantalla.
+
+| Mejora | Prueba nueva |
+| --- | --- |
+| Navegación | El inicio explica los accesos y cada uno abre su pantalla |
+| Asistente | Muestra el motivo, compara la alternativa y permite cambiar respuestas |
+| Asistente | Explica por qué no hay alternativa |
+| Asistente | En las 144 combinaciones, la explicación coincide con el cálculo |
+| Asistente | Cada pregunta dice para qué sirve |
+| Solicitud | Cinco obligatorios, dos opcionales y aviso de guardado local |
+| Regresión | Una solicitud guardada con la 1.0.0 se ve y se puede agregar otra |
+
+## Pendientes
+
+La 1.1.0 no se ha probado en un teléfono ni con usuarios.
+
+Dispositivo: __________ · Sistema: __________ · SDK: __________ · Fecha: __________
+
+| N.º | Pasos en el teléfono | Resultado esperado | Resultado real |
+| --- | --- | --- | --- |
+| 1 | Abrir desde el QR de Snack con SDK 58 | Aparece el inicio con «Versión 1.1.0» | |
+| 2 | Abrir Historial si tenías solicitudes de la 1.0.0 | Siguen ahí | |
+| 3 | Asistente: inmobiliaria, vender, video, una vez | Video inmobiliario, 85 puntos, con motivo y alternativa | |
+| 4 | Asistente: empresa, revisar, no estoy seguro, una vez | Inspecciones aéreas y explicación de por qué no hay alternativa | |
+| 5 | Guardar con el formulario vacío | Mensajes bajo cada campo con * | |
+| 6 | Tocar Detalle con el teclado abierto | El teclado no tapa el campo | |
+| 7 | Guardar, cerrar Expo Go y reabrir el mismo Snack | La solicitud sigue en Historial | |
+| 8 | Eliminar: primero Conservar, luego Eliminar | Solo se borra al confirmar | |
+| 9 | Android: pulsar Atrás en la pregunta 2 | Vuelve a la pregunta 1 | |
+
+# Versión 1.0.0
+
+## Reportadas
+
+| Prueba | Quién y dónde | Resultado |
+| --- | --- | --- |
+| Inicio, catálogo, asistente, guardado, historial, eliminación y validación | El estudiante, iPhone, Snack SDK 56 | Aprobadas; ver avance-2/Pruebas_dispositivo.md |
+| Apertura desde Expo Go | El estudiante, iPhone, SDK 58 | Confirmada; ver BITACORA.md |
+| Encuesta de validación | 17 respuestas: 16 iPhone y 1 Android | Promedio 4.67 de 5, ningún error reportado |
+
+La encuesta recoge percepciones. No es una evaluación SUS ni demuestra que no haya defectos.
 
 ## Ejecutadas
 
@@ -43,27 +98,10 @@ Se ejecutan con `npm test` en SDK 58, en un entorno simulado.
 | HU-09 Eliminar | Aprobada | Pendiente |
 | HU-10 Dónde están los datos | Aprobada | Pendiente |
 
-## Pendientes
+La columna «En teléfono» refleja lo registrado al entregar la 1.0.0. Las pruebas reportadas después están en la tabla anterior.
 
-No se probó en un teléfono físico, en Expo Go ni dentro del sitio de Expo Snack. Completa esta tabla con resultados reales.
+# Pendientes generales
 
-Dispositivo: __________ · Sistema: __________ · SDK de Expo Go: __________ · Fecha: __________
-
-| N.º | Pasos en el teléfono | Resultado esperado | Resultado real |
-| --- | --- | --- | --- |
-| 1 | Abrir desde el QR de Snack | Aparece el inicio sin errores | |
-| 2 | Tocar las cinco pestañas | Cada una abre su pantalla | |
-| 3 | Asistente: inmobiliaria, vender, video, una vez | Video inmobiliario, 85 puntos | |
-| 4 | Guardar con el formulario vacío | Mensajes bajo cada campo obligatorio | |
-| 5 | Tocar Detalle con el teclado abierto | El teclado no tapa el campo | |
-| 6 | Guardar una solicitud válida | «Solicitud AV-0001 guardada» | |
-| 7 | Cerrar Expo Go por completo y reabrir el Snack | La solicitud sigue en Historial | |
-| 8 | Eliminar: primero Conservar, luego Eliminar | Solo se borra al confirmar | |
-| 9 | Android: pulsar Atrás en la pregunta 2 | Vuelve a la pregunta 1 | |
-
-La prueba 7 debe hacerse abriendo el mismo Snack. Expo Go puede separar los datos de proyectos distintos.
-
-### Usabilidad y portabilidad
-
-- Cinco participantes crean una solicitud; registrar hallazgos con gravedad de 1 a 4 y aplicar SUS. **Pendiente.**
-- Otro equipo usa el Skill mobile-app-builder sin ayuda; registrar observaciones. **Pendiente.**
+- Validar con usuarios si la 1.1.0 es más clara, preguntando el motivo de cada nota.
+- Aplicar SUS, si el curso lo exige.
+- Otro equipo usa el Skill mobile-app-builder v2.0 sin ayuda y registra sus observaciones.

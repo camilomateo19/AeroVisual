@@ -2,7 +2,7 @@
 
 App móvil para elegir un servicio audiovisual con drones en Guayaquil y preparar una solicitud de cotización. Las solicitudes se guardan **solo en el teléfono**; la app no las envía al negocio.
 
-Proyecto universitario de Sistemas Inteligentes. Versión 1.0.0, 15 de diciembre de 2026.
+Proyecto universitario de Sistemas Inteligentes. Versión 1.1.0, 15 de diciembre de 2026.
 
 ## Abrir en Expo Snack
 
@@ -43,16 +43,16 @@ Requiere Node.js. Desde la carpeta `app/`:
 ```bash
 npm install
 npx expo start   # escanea el QR con Expo Go
-npm test         # 52 pruebas automatizadas
+npm test         # 59 pruebas automatizadas
 ```
 
 ## Pantallas
 
 | Pantalla | Qué hace |
 | --- | --- |
-| Inicio | Presenta el negocio y lleva al asistente o a los servicios |
+| Inicio | Presenta el negocio y explica cuándo usar el asistente o los servicios |
 | Servicios | Seis servicios con detalle, sin precios |
-| Asistente | Cuatro preguntas y una recomendación explicada |
+| Asistente | Cuatro preguntas, una recomendación explicada y su comparación con la alternativa |
 | Solicitud | Formulario validado y confirmación con número |
 | Historial | Lista, detalle y eliminación con confirmación |
 
@@ -61,6 +61,7 @@ npm test         # 52 pruebas automatizadas
 - [docs/TECNICA.md](docs/TECNICA.md): arquitectura, recomendador, datos y decisiones.
 - [docs/PRUEBAS.md](docs/PRUEBAS.md): qué se probó, qué falta y lista para el teléfono.
 - [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md): política de privacidad.
+- [avance-3/Mejoras_v1.1.0.md](avance-3/Mejoras_v1.1.0.md): hallazgos de la validación y mejoras aplicadas.
 - [BITACORA.md](BITACORA.md): errores encontrados y corregidos.
 - [CHANGELOG.md](CHANGELOG.md): cambios por versión.
 

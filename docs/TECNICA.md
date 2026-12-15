@@ -17,6 +17,7 @@ Recomendador · Validación · Almacenamiento
 | Función | Responsabilidad |
 | --- | --- |
 | `recomendar(respuestas)` | Evalúa las reglas; devuelve principal, alternativa y motivos |
+| `explicarResultado(resultado)` | Redacta el motivo principal y la comparación a partir del resultado; no cambia puntajes |
 | `validarSolicitud(borrador, hoy)` | Devuelve un mensaje por campo inválido |
 | `cargarDatos()` / `guardarDatos()` | Lee y escribe en AsyncStorage |
 | `agregarSolicitud()` / `quitarSolicitud()` | Calculan los nuevos datos sin modificar los anteriores |
@@ -107,6 +108,13 @@ Una sola clave de AsyncStorage, `@aerovisual/datos`:
 - **Números:** un número eliminado no se reutiliza.
 - **Botón Atrás de Android:** retrocede una pregunta, luego va al inicio y luego sale.
 - **Al cerrar la app:** se conserva lo guardado. El formulario a medias y las respuestas del asistente se pierden.
+
+## Cambios de la versión 1.1.0
+
+- Cada pregunta de `PREGUNTAS` tiene un texto `ayuda` que explica para qué sirve.
+- `explicarResultado` usa los motivos y puntajes ya calculados. Las reglas y el orden no cambian.
+- La clave y el formato de AsyncStorage son los mismos: las solicitudes de la 1.0.0 se siguen leyendo.
+- No hay dependencias nuevas.
 
 ## Decisiones
 

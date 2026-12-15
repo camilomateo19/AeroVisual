@@ -30,3 +30,21 @@ Fecha: 15 de diciembre de 2026.
 - Corrección: actualización del proyecto en Expo Snack a SDK 58.
 - Resultado: acceso directo desde Expo Go confirmado en iPhone.
 - Pendiente: repetir las pruebas funcionales con SDK 58 y validar con usuarios externos.
+
+## Versión 1.1.0: validación y mejoras
+
+Fecha: 15 de diciembre de 2026.
+
+- **Evidencia:** informe con 17 respuestas sobre la 1.0.0. Promedio 4.67 de 5 y ningún error reportado.
+- **Comprobación:** se repitieron los cálculos del informe y coinciden.
+- **Decisión:** aplicar solo mejoras de claridad, sin cambiar reglas, datos, diseño ni dependencias. Detalle en avance-3/Mejoras_v1.1.0.md.
+- **Observación:** los motivos de la recomendación, los campos opcionales y el aviso de guardado local ya existían en la 1.0.0. La mejora fue hacerlos más claros.
+
+| N.º | Incidencia | Origen | Qué se hizo | Nueva prueba |
+| --- | --- | --- | --- | --- |
+| 5 | El acceso al historial del inicio no tenía etiqueta para lectores de pantalla | Revisión del código por Claude | Etiqueta explícita | Aprobada en entorno simulado |
+| 6 | El recorrido automático no distinguía el campo Teléfono del botón «Guardar en este teléfono» | Script de prueba, no la app | Búsqueda más precisa en el script | Recorrido completo aprobado |
+
+- **Resultado:** 59 de 59 pruebas automatizadas aprobadas con SDK 58.
+- **Pendiente:** probar la 1.1.0 en teléfono y preguntar a usuarios si es más clara.
+- **Uso de IA:** Claude analizó el informe y preparó los cambios, las pruebas y la documentación a pedido del autor.

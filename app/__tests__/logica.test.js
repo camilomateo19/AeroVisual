@@ -1,6 +1,6 @@
 import {
   BORRADOR_VACIO, CLAVE, DATOS_VACIOS, PREGUNTAS, SERVICIOS,
-  agregarSolicitud, cargarDatos, formatearFechaEscrita, guardarDatos,
+  agregarSolicitud, cargarDatos, explicarResultado, formatearFechaEscrita, guardarDatos,
   quitarSolicitud, recomendar, validarSolicitud,
 } from '../App';
 
@@ -60,6 +60,28 @@ describe('Recomendador', () => {
     const ids = SERVICIOS.map((s) => s.id);
     PREGUNTAS.forEach((p) => p.opciones.forEach((o) =>
       Object.keys(o.puntos).forEach((id) => expect(ids).toContain(id))));
+  });
+});
+
+describe('Explicación del resultado (v1.1.0)', () => {
+  test('en las 144 combinaciones coincide con lo que calcularon las reglas', () => {
+    const [P, O, F, Q] = PREGUNTAS.map((p) => p.opciones);
+    P.forEach((p) => O.forEach((o) => F.forEach((f) => Q.forEach((q) => {
+      const r = recomendar({ perfil: p.id, objetivo: o.id, formato: f.id, frecuencia: q.id });
+      const { resumen, comparacion } = explicarResultado(r);
+      // El motivo citado es de verdad el de mayor puntaje.
+      expect(resumen).toContain(r.principal.motivos[0].texto.slice(1));
+      expect(r.principal.motivos[0].puntos).toBe(Math.max(...r.principal.motivos.map((m) => m.puntos)));
+      if (!r.alternativa) expect(comparacion).toMatch(/ningún otro servicio/);
+      else if (r.principal.puntaje === r.alternativa.puntaje) {
+        expect(comparacion).toMatch(/^Empató/);
+        expect(r.principal.objetivo).toBeGreaterThan(r.alternativa.objetivo);
+      } else expect(comparacion).toContain(`Sumó ${r.principal.puntaje - r.alternativa.puntaje} puntos menos`);
+    }))));
+  });
+
+  test('cada pregunta explica para qué sirve', () => {
+    PREGUNTAS.forEach((p) => expect(p.ayuda.length).toBeGreaterThan(10));
   });
 });
 
